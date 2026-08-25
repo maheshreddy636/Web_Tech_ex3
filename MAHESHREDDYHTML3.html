@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Verve Interior Design Studio</title>
+  <style>
+    /* CSS Reset & Universal Box Sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f1ea;
+      color: #2b2b2b;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    /* Main Container with Fluid Width */
+    .main-container {
+      width: 100%;
+      max-width: 1100px;
+      background-color: #ffffff;
+      border: 1px solid #dcd6cd;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      background-color: #1a2522;
+      padding: clamp(15px, 2vw, 25px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #c5a059;
+    }
+
+    .brand-title {
+      font-family: Georgia, serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-title span {
+      color: #c5a059;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      list-style: none;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a:link, nav ul li a:visited {
+      background-color: #c5a059;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 14px;
+      display: inline-block;
+      font-weight: bold;
+      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+      border-radius: 3px;
+      letter-spacing: 1px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover, nav ul li a:active {
+      background-color: #1a2522;
+      color: #c5a059;
+      outline: 1px solid #c5a059;
+    }
+
+    /* SECTION 1: STUDIO HERO & INTRO */
+    .hero-container {
+      background-color: #24332f;
+      padding: clamp(20px, 4vw, 40px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-text-box {
+      flex: 1 1 300px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #c5a059;
+      padding: clamp(15px, 2vw, 25px);
+      color: #ffffff;
+    }
+
+    .hero-text-box h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: #c5a059;
+      margin-bottom: 10px;
+    }
+
+    .hero-text-box p {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      color: #e0e0e0;
+      text-align: justify;
+    }
+
+    .hero-graphic-box {
+      flex: 1 1 300px;
+      min-height: 220px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-graphic-box img {
+      width: 100%;
+      height: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SECTION 2: SERVICES OFFERED */
+    .services-section {
+      background-color: #f4f1ea;
+      padding: clamp(25px, 4vw, 40px) 15px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+      color: #1a2522;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .service-card {
+      width: 100%;
+      background-color: #ffffff;
+      color: #1a2522;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid #dcd6cd;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .service-card .service-label {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      font-weight: bold;
+      padding: 12px 8px;
+      width: 100%;
+      background-color: #ffffff;
+    }
+
+    /* SECTION 3: FEATURED STUDIO PROJECTS */
+    .projects-section {
+      background-color: #1a2522;
+      padding: clamp(25px, 4vw, 40px) 15px;
+    }
+
+    .projects-section .section-heading {
+      color: #c5a059;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .project-card {
+      background-color: #24332f;
+      border-radius: 6px;
+      border: 1px solid #344843;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project-details {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-details h4 {
+      color: #c5a059;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      margin-bottom: 8px;
+    }
+
+    .project-details p {
+      color: #d1d5d4;
+      font-size: clamp(0.82rem, 1.4vw, 0.92rem);
+      line-height: 1.5;
+    }
+
+    /* SECTION 4: FOOTER & CONTACT */
+    footer {
+      background-color: #0f1715;
+      color: #a0aab0;
+      padding: 20px 15px;
+      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+      border-top: 2px solid #c5a059;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 15px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .footer-info {
+      flex: 1 1 250px;
+    }
+
+    .footer-info strong {
+      color: #ffffff;
+    }
+
+    .copyright {
+      width: 100%;
+      text-align: center;
+      margin-top: 15px;
+      padding-top: 10px;
+      border-top: 1px solid #24332f;
+      color: #7a8885;
+    }
+
+    /* MOBILE RESPONSIVE TWEAKS */
+    @media (max-width: 768px) {
+      body {
+        padding: 5px;
+      }
+
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .brand-logo-container {
+        flex-direction: column;
+      }
+
+      .hero-container {
+        flex-direction: column;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      nav ul li {
+        width: 100%;
+      }
+
+      nav ul li a {
+        display: block;
+        text-align: center;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <!-- Header with Studio Brand -->
+    <header>
+      <div class="brand-logo-container">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=150&q=80" alt="Studio Logo" class="brand-logo-img" />
+        <div class="brand-title">VERVE <span>STUDIO</span></div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Section 1: Studio Hero Intro -->
+    <section class="hero-container" id="about">
+      <div class="hero-text-box">
+        <h2>Architectural Interior Design</h2>
+        <p>Verve Studio crafts bespoke interior environments for luxury residences, corporate headquarters, and hospitality venues. We merge spatial functionality with modern aesthetic elegance.</p>
+      </div>
+      <div class="hero-graphic-box">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Interior Design Studio Project" />
+      </div>
+    </section>
+
+    <!-- Section 2: Services Grid -->
+    <section class="services-section" id="services">
+      <h3 class="section-heading">Our Expertise</h3>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=400&q=80" alt="Residential Design" />
+          <div class="service-label">Residential Living</div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Commercial Office" />
+          <div class="service-label">Corporate Offices</div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=400&q=80" alt="Modular Kitchen" />
+          <div class="service-label">Modular Kitchens</div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=400&q=80" alt="Lighting & Decor" />
+          <div class="service-label">Custom Lighting</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Featured Projects Grid -->
+    <section class="projects-section" id="projects">
+      <h3 class="section-heading">Featured Studio Projects</h3>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Urban Villa" />
+          <div class="project-details">
+            <h4>The Modernist Residence</h4>
+            <p>Open-plan living concept utilizing natural wood finishes, ambient cove lighting, and stone elements.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=600&q=80" alt="Minimalist Lounge" />
+          <div class="project-details">
+            <h4>Zenith Executive Lounge</h4>
+            <p>A sophisticated commercial lounge space engineered for acoustic comfort and high-end aesthetics.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=600&q=80" alt="Penthouse Suite" />
+          <div class="project-details">
+            <h4>Skyline Penthouse</h4>
+            <p>Luxury residential project combining sleek minimal architecture with warm metallic accents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Footer -->
+    <footer id="contact">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p><strong>Verve Interior Design Studio</strong></p>
+          <p>45 Design Avenue, Suite 100, Creative District</p>
+        </div>
+        <div class="footer-info">
+          <p><strong>Inquiries:</strong> contact@vervestudio.com</p>
+          <p><strong>Phone:</strong> +91 8309813408</p>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Verve Interior Design Studio. All Rights Reserved.
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
